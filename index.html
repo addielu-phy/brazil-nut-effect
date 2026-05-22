@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="巴西堅果效應（Brazil Nut Effect）物理原理、反巴西堅果效應（RBNE）深度剖析與 108 課綱高中「探究與實作」互動學習課程。內含 HTML5 顆粒物理模擬虛擬實驗室與互動測驗。">
-    <meta name="keywords" content="巴西堅果效應, 顆粒對流, 探究與實作, 物理科展, 反巴西堅果效應, 顆粒物理學, 虛擬實驗室">
+    <meta name="description" content="巴西堅果效應（Brazil Nut Effect）物理探究與實作入口網頁。提供 2D 顆粒對流物理模擬、108 課綱高中探究學習單、經典學術文獻導讀與科展選題切入指南。">
+    <meta name="keywords" content="巴西堅果效應, 顆粒物理學, 探究與實作, 高中物理, 科展, 虛擬實驗室, 逆向分選">
     <meta name="author" content="Antigravity Physics Lab">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="震出個所以然：巴西堅果效應互動式「探究與實作」虛擬實驗室">
-    <meta property="og:description" content="深入探索顆粒流體力學的神祕現象！內建 2D 顆粒對流模擬器、108 課綱引導式實驗學習單與學術文獻深度解析。">
+    <meta property="og:title" content="震出個所以然：巴西堅果效應物理探究入門門戶">
+    <meta property="og:description" content="探索顆粒流體力學的神秘世界！選擇您的學習路徑：進入虛擬物理實驗室、填寫探究學習單，或閱讀經典物理論文。">
     <meta property="og:image" content="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=1200">
 
-    <title>震出個所以然：巴西堅果效應互動式「探究與實作」虛擬實驗室</title>
+    <title>震出個所以然：巴西堅果效應物理探究入門門戶</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +22,165 @@
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* 專屬於入口主頁的客製化精美樣式，不影響 style.css 的核心佈局 */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 48px;
+        }
+        
+        .portal-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            min-height: 420px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, rgba(0, 242, 254, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        
+        .portal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 242, 254, 0.15);
+        }
+        
+        .portal-card.card-lab:hover { border-color: var(--accent-green); }
+        .portal-card.card-curriculum:hover { border-color: var(--accent-blue); }
+        .portal-card.card-theory:hover { border-color: var(--accent-purple); }
+        
+        .portal-card.card-lab::before { background: radial-gradient(circle at top right, rgba(0, 245, 160, 0.08) 0%, transparent 60%); }
+        .portal-card.card-theory::before { background: radial-gradient(circle at top right, rgba(155, 81, 224, 0.08) 0%, transparent 60%); }
+        
+        .portal-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+        
+        .portal-card:hover .portal-icon-wrapper {
+            transform: scale(1.1);
+        }
+        
+        .card-lab .portal-icon-wrapper { color: var(--accent-green); box-shadow: 0 0 15px rgba(0, 245, 160, 0.1); }
+        .card-curriculum .portal-icon-wrapper { color: var(--accent-blue); box-shadow: 0 0 15px rgba(0, 242, 254, 0.1); }
+        .card-theory .portal-icon-wrapper { color: var(--accent-purple); box-shadow: 0 0 15px rgba(155, 81, 224, 0.1); }
+        
+        .portal-icon {
+            width: 36px;
+            height: 36px;
+        }
+        
+        .portal-card-title {
+            font-size: 1.35rem;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        
+        .portal-card-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            flex-grow: 1;
+        }
+        
+        .portal-btn {
+            width: 100%;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .card-lab .portal-btn { background: var(--accent-green); color: #000; box-shadow: 0 4px 15px rgba(0, 245, 160, 0.2); }
+        .card-lab .portal-btn:hover { box-shadow: 0 6px 20px rgba(0, 245, 160, 0.4); }
+        
+        .card-curriculum .portal-btn { background: var(--accent-blue); color: #000; box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2); }
+        .card-curriculum .portal-btn:hover { box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4); }
+        
+        .card-theory .portal-btn { background: var(--accent-purple); color: #fff; box-shadow: 0 4px 15px rgba(155, 81, 224, 0.2); }
+        .card-theory .portal-btn:hover { box-shadow: 0 6px 20px rgba(155, 81, 224, 0.4); }
+        
+        /* 應用領域區塊 */
+        .app-sectors {
+            margin-top: 120px;
+        }
+        
+        .sector-card {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.4) 0%, rgba(8, 12, 20, 0.6) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            transition: var(--transition);
+        }
+        
+        .sector-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--glass-border);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.6) 0%, rgba(8, 12, 20, 0.8) 100%);
+        }
+        
+        .sector-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+        }
+        
+        .sector-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+        
+        .sector-desc {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 992px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .portal-card {
+                min-height: auto;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Background Glow Elements -->
@@ -38,502 +197,153 @@
                 <span>堅果力學 Lab</span>
             </a>
             <nav class="nav-menu">
-                <a href="#hero" class="nav-link active">首頁</a>
-                <a href="#theory" class="nav-link">物理原理</a>
-                <a href="#virtual-lab" class="nav-link">虛擬實驗室</a>
-                <a href="#curriculum" class="nav-link">探究與實作</a>
-                <a href="#literature" class="nav-link">學術與科展</a>
-                <a href="#quiz" class="nav-link">知識測驗</a>
+                <a href="#" class="nav-link active">首頁大廳</a>
+                <a href="lab.html#virtual-lab" class="nav-link">模擬實驗室</a>
+                <a href="lab.html#curriculum" class="nav-link">探究課程</a>
+                <a href="lab.html#literature" class="nav-link">經典文獻</a>
+                <a href="lab.html#quiz" class="nav-link">知識測驗</a>
             </nav>
             <div class="header-actions">
-                <a href="#virtual-lab" class="btn-primary-sm">立即實驗</a>
+                <a href="lab.html#virtual-lab" class="btn-primary-sm">進入實驗室</a>
             </div>
         </div>
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section id="hero" class="hero-section">
-            <div class="container hero-container">
-                <div class="hero-content">
-                    <span class="badge">108 課綱高中物理探究專題</span>
-                    <h1 class="hero-title">震出個所以然！<br><span class="text-gradient">巴西堅果效應</span>的奇幻流場</h1>
-                    <p class="hero-subtitle">
-                        為什麼搖晃堅果罐時，最大的巴西堅果總會升到最頂端？這是否違反了重力與密度的直覺？
-                        立即透過我們的極致互動式顆粒物理模擬器，探索<b>顆粒流（Granular flow）</b>的奧秘！
+        <!-- Portal Hero Section -->
+        <section class="hero-section" style="padding-top: 140px; min-height: auto; padding-bottom: 40px;">
+            <div class="container text-center" style="max-width: 900px;">
+                <span class="badge">108 課綱物理探究卓越平台</span>
+                <h1 class="hero-title" style="font-size: 3.8rem; margin-bottom: 20px;">
+                    震出個所以然！<br>
+                    <span class="text-gradient">巴西堅果效應</span>探究平台
+                </h1>
+                <p class="hero-subtitle" style="margin: 0 auto 40px auto; font-size: 1.15rem; line-height: 1.7; color: var(--text-secondary);">
+                    一個專為高中物理、科展研究與課堂實作設計的互動門戶。
+                    在這裡，我們透過現代粒子碰撞力學引擎，帶您解開「重的顆粒反而往上升」的物理之謎。
+                    請選擇您的探究路徑，開啟這場奇幻的顆粒流之旅！
+                </p>
+            </div>
+        </section>
+
+        <!-- Portal Router Grid -->
+        <section>
+            <div class="container">
+                <div class="portal-grid">
+                    <!-- Path 1: Simulator -->
+                    <div class="portal-card card-lab">
+                        <div class="portal-icon-wrapper">
+                            <svg class="portal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="6" y1="3" x2="6" y2="15"/>
+                                <circle cx="18" cy="6" r="3"/>
+                                <circle cx="6" cy="18" r="3"/>
+                                <path d="M18 9a9 9 0 0 1-9 9"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="portal-card-title">🔬 虛擬力學實驗室</h2>
+                            <p class="portal-card-desc">
+                                內建高流暢 2D 粒子力學引擎。您可以動態微調震動頻率、振幅、顆粒半徑，即時觀測巴西堅果上升 (BNE) 與高密度鐵球下沉 (RBNE) 現象，並繪製即時高度軌跡曲線。
+                            </p>
+                        </div>
+                        <a href="lab.html#virtual-lab" class="portal-btn">進入實驗室</a>
+                    </div>
+
+                    <!-- Path 2: Curriculum -->
+                    <div class="portal-card card-curriculum">
+                        <div class="portal-icon-wrapper">
+                            <svg class="portal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="portal-card-title">📝 探究與實作課程</h2>
+                            <p class="portal-card-desc">
+                                依據教育部 108 課綱量身打造的引導學習單。支持一鍵帶入模擬器觀測數據，填寫您的假說、論證與反思，即可直接匯出為標準 TXT 報告，作為探究歷程檔案！
+                            </p>
+                        </div>
+                        <a href="lab.html#curriculum" class="portal-btn">開啟引導學習單</a>
+                    </div>
+
+                    <!-- Path 3: Theory & Papers -->
+                    <div class="portal-card card-theory">
+                        <div class="portal-icon-wrapper">
+                            <svg class="portal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="portal-card-title">📚 科學理論與文獻</h2>
+                            <p class="portal-card-desc">
+                                深入探討四大核心力學機制（空隙填充、顆粒對流、凝聚效應、浮力差），閱讀 Rosato、Breu 等經典物理學論文導讀，並獲取高難度科展專題的實用切入指南。
+                            </p>
+                        </div>
+                        <a href="lab.html#theory" class="portal-btn">研讀物理理論</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Showcases of Real-World Sector Applications -->
+        <section class="container app-sectors">
+            <div class="section-header text-center">
+                <span class="badge">跨領域應用</span>
+                <h2 class="section-title">顆粒力學對現代世界的深遠影響</h2>
+                <p class="section-desc">「巴西堅果效應」絕不僅僅是日常吃堅果的趣聞，它廣泛存在於地球科學與現代工業中，是科展非常強調的「生活與科技連結」。</p>
+            </div>
+
+            <div class="grid-3">
+                <!-- Sector 1 -->
+                <div class="sector-card">
+                    <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    <h3 class="sector-title">💊 醫藥與化學工業</h3>
+                    <p class="sector-desc">
+                        在製藥廠中，活性藥物粉末（小顆粒）必須與赋形劑均勻混合。如果在輸送或包裝過程中受到震動，發生巴西堅果效應會導致大小顆粒分離，進而造成每顆藥丸的劑量不均勻。理解此機制是藥物安全的關鍵！
                     </p>
-                    <div class="hero-buttons">
-                        <a href="#virtual-lab" class="btn-primary">進入虛擬實驗室</a>
-                        <a href="#theory" class="btn-secondary">深入物理原理</a>
-                    </div>
                 </div>
-                <div class="hero-visual">
-                    <div class="visual-glass">
-                        <div class="visual-canvas-mock">
-                            <!-- A CSS-based micro animated display representing convection -->
-                            <div class="convection-box">
-                                <div class="convection-arrow left"></div>
-                                <div class="convection-arrow right"></div>
-                                <div class="intruder-nut"></div>
-                                <div class="grain grain-1"></div>
-                                <div class="grain grain-2"></div>
-                                <div class="grain grain-3"></div>
-                                <div class="grain grain-4"></div>
-                                <div class="grain grain-5"></div>
-                            </div>
-                        </div>
-                        <div class="visual-badge">
-                            <span class="pulse-dot"></span>
-                            <span>即時二維顆粒物理模擬引擎</span>
-                        </div>
-                    </div>
+
+                <!-- Sector 2 -->
+                <div class="sector-card">
+                    <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    </svg>
+                    <h3 class="sector-title">🌾 土木工程與土壤液化</h3>
+                    <p class="sector-desc">
+                        地震發生時，劇烈的地表震動會使地基下的沙石發生液化，表現出類似顆粒對流與鬆散機制。此時，原本埋在深層的巨大水管、空心人孔蓋等大物件，會如同巴西堅果一樣神奇地浮出地面，對土木基礎設施造成破壞。
+                    </p>
+                </div>
+
+                <!-- Sector 3 -->
+                <div class="sector-card">
+                    <svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    <h3 class="sector-title">🌋 地質災害與土石流</h3>
+                    <p class="sector-desc">
+                        在土石流向下傾瀉的過程中，無數岩石與泥沙劇烈碰撞震動。顆粒分選機制會使最巨大的石塊（大 intruder）迅速浮升並聚集在土石流的最前端（龍頭），形成極具毀滅性的岩石衝擊波。這對防治崩塌具有極高的地質研究價值！
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- Theory Section -->
-        <section id="theory" class="section-padding">
-            <div class="container">
-                <div class="section-header text-center">
-                    <h2 class="section-title">顆粒世界的「逆反」物理規律</h2>
-                    <p class="section-desc">在我們日常接觸的連續流體中，重的物體會下沉，輕的會上浮。但由無數獨立微粒組成的「顆粒物質 (Granular matter)」卻展現出驚人的獨特現象。</p>
-                </div>
-
-                <div class="grid-2">
-                    <div class="theory-intro-card">
-                        <div class="card-glow"></div>
-                        <h3 class="card-title-lg">什麼是巴西堅果效應？</h3>
-                        <p class="text-muted">
-                            巴西堅果效應（Brazil Nut Effect, BNE），在物理學中被稱為<b>顆粒對流分選（Granular Segregation）</b>。當包含不同大小、形狀或密度的混合顆粒受到外界持續振動時，體積較大的顆粒（如同巴西堅果）會逐漸浮升至頂部，而體積小的顆粒（如花生、燕麥）則落入底部。
-                        </p>
-                        <p class="text-muted mt-3">
-                            更不可思議的是，在特定條件下（如大顆粒密度極高，或振動幅度非常大），會觸發<b>反巴西堅果效應（Reverse Brazil Nut Effect, RBNE）</b>，使大顆粒反而沉降到底部！
-                        </p>
-                    </div>
-
-                    <div class="mechanism-tabs">
-                        <h3 class="card-title-lg mb-4">科學界主流的四大物理機制</h3>
-                        
-                        <div class="tab-list">
-                            <button class="tab-btn active" data-tab="void">空隙填充</button>
-                            <button class="tab-btn" data-tab="convection">顆粒對流</button>
-                            <button class="tab-btn" data-tab="condensation">凝聚效應</button>
-                            <button class="tab-btn" data-tab="buoyancy">浮力差與鬆散</button>
-                        </div>
-
-                        <div class="tab-content active" id="tab-void">
-                            <h4 class="tab-content-title">空隙填充機制 (Void Filling / Percolation)</h4>
-                            <p class="tab-content-text">
-                                當系統向上振動時，所有顆粒會被短暫拋起，在落下的過程中，顆粒之間會產生瞬間的空隙。由於小顆粒體積小，更容易在重力作用下順著縫隙往下掉落，填補大顆粒底部的空間。當系統向下運動時，大顆粒下方已被小顆粒填滿，無法回到原來的高度，只能被逐漸「頂起」。
-                            </p>
-                            <div class="tab-visual-demo">
-                                <div class="void-demo">
-                                    <div class="demo-intruder"></div>
-                                    <div class="demo-arrow-up"></div>
-                                    <div class="demo-small-grain fall-1"></div>
-                                    <div class="demo-small-grain fall-2"></div>
-                                    <div class="demo-small-grain fall-3"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tab-content" id="tab-convection">
-                            <h4 class="tab-content-title">顆粒對流機制 (Granular Convection)</h4>
-                            <p class="tab-content-text">
-                                當容器受到震動時，容器壁的摩擦力會導致邊緣顆粒向下流動，形成類似流體的「對流環」。中央部分的顆粒會不斷被推向頂部，隨後在頂部表面向兩側邊緣分流。此時，如果中央的大顆粒被推到表面，由於其體積大於邊緣向下流動通道的寬度，大顆粒便會被卡在頂部無法下沉，形成對流堆積。
-                            </p>
-                        </div>
-
-                        <div class="tab-content" id="tab-condensation">
-                            <h4 class="tab-content-title">凝聚效應 (Condensation & Energy Segregation)</h4>
-                            <p class="tab-content-text">
-                                根據統計物理學，在受到強烈振動時，不同顆粒會獲得不同的「顆粒溫度 (Granular Temperature)」。某些狀態下，大顆粒與周圍小顆粒的能量傳遞失衡，導致其中一種物種在局部「凝聚」為高密度的固態，另一種則保持流態。這預言了 BNE 與 RBNE 之間的相變界線。
-                            </p>
-                        </div>
-
-                        <div class="tab-content" id="tab-buoyancy">
-                            <h4 class="tab-content-title">浮力差與鬆散度 (Buoyancy & Decompaction)</h4>
-                            <p class="tab-content-text">
-                                當混合顆粒被震動時，整體會膨脹（Decompaction）。此時，小顆粒的基質可以被視為一種「有效流體」，如果大顆粒的密度低於小顆粒基質的等效密度，大顆粒就會因為「顆粒浮力」而上升；反之，若大顆粒密度高於臨界值，便會像鉛塊掉入水中一樣沉降到底部 (RBNE)。
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Virtual Lab (Simulation) Section -->
-        <section id="virtual-lab" class="section-padding bg-dark-card">
-            <div class="container">
-                <div class="section-header text-center">
-                    <h2 class="section-title">巴西堅果效應：線上虛擬實驗室</h2>
-                    <p class="section-desc">透過調整變因，您可以親自重現 BNE（浮升）與 RBNE（沉降）現象，並即時收集數據！</p>
-                </div>
-
-                <div class="simulator-layout">
-                    <!-- Control Panel (Left) -->
-                    <div class="control-panel glass-panel">
-                        <h3 class="panel-title">實驗參數控制 (Independent Variables)</h3>
-                        
-                        <!-- Presets -->
-                        <div class="control-group">
-                            <label class="control-label">快速實驗預設檔 (Presets)</label>
-                            <div class="preset-buttons">
-                                <button class="btn-preset active" id="preset-bne">經典巴西堅果效應 (BNE)</button>
-                                <button class="btn-preset" id="preset-rbne">反巴西堅果效應 (RBNE)</button>
-                                <button class="btn-preset" id="preset-high-vib">高頻率劇烈抖動</button>
-                            </div>
-                        </div>
-
-                        <hr class="panel-divider">
-
-                        <!-- Sliders -->
-                        <div class="control-group">
-                            <div class="slider-header">
-                                <span class="control-label">震動頻率 (Frequency)</span>
-                                <span class="slider-value" id="val-freq">8.0 Hz</span>
-                            </div>
-                            <input type="range" id="input-freq" min="2" max="25" step="0.5" value="8" class="custom-slider">
-                        </div>
-
-                        <div class="control-group">
-                            <div class="slider-header">
-                                <span class="control-label">震動振幅 (Amplitude)</span>
-                                <span class="slider-value" id="val-amp">12 px</span>
-                            </div>
-                            <input type="range" id="input-amp" min="2" max="30" step="1" value="12" class="custom-slider">
-                        </div>
-
-                        <div class="control-group">
-                            <div class="slider-header">
-                                <span class="control-label">大顆粒密度 (Intruder Density)</span>
-                                <span class="slider-value" id="val-density">1.0x</span>
-                            </div>
-                            <input type="range" id="input-density" min="0.2" max="5.0" step="0.1" value="1.0" class="custom-slider">
-                            <small class="slider-hint">相對於周圍小顆粒的密度比值</small>
-                        </div>
-
-                        <div class="control-group">
-                            <div class="slider-header">
-                                <span class="control-label">大顆粒半徑 (Intruder Radius)</span>
-                                <span class="slider-value" id="val-radius">32 px</span>
-                            </div>
-                            <input type="range" id="input-radius" min="15" max="50" step="1" value="32" class="custom-slider">
-                        </div>
-
-                        <div class="control-group">
-                            <div class="slider-header">
-                                <span class="control-label">小顆粒平均半徑 (Grains Radius)</span>
-                                <span class="slider-value" id="val-grain-r">8 px</span>
-                            </div>
-                            <input type="range" id="input-grain-r" min="5" max="15" step="1" value="8" class="custom-slider">
-                        </div>
-
-                        <hr class="panel-divider">
-
-                        <div class="control-group">
-                            <label class="control-label">進階力學參數 (Advanced)</label>
-                            <div class="toggle-group">
-                                <label class="toggle-container">
-                                    <input type="checkbox" id="toggle-convection" checked>
-                                    <span class="checkmark"></span>
-                                    模擬容器邊界對流效應
-                                </label>
-                                <label class="toggle-container">
-                                    <input type="checkbox" id="toggle-bounce" checked>
-                                    <span class="checkmark"></span>
-                                    啟用顆粒彈性碰撞模型
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Simulator Output (Center/Right) -->
-                    <div class="simulator-display glass-panel">
-                        <div class="display-header">
-                            <div class="lab-status">
-                                <span class="status-indicator" id="simulation-indicator"></span>
-                                <span class="status-text" id="simulation-status">已就緒。請點選開始震動。</span>
-                            </div>
-                            <div class="telemetry-compact">
-                                <span class="telemetry-item">大顆粒高度：<b id="telemetry-height">0.0%</b></span>
-                                <span class="telemetry-item">時間：<b id="telemetry-time">0.0s</b></span>
-                            </div>
-                        </div>
-
-                        <div class="canvas-wrapper">
-                            <canvas id="physics-canvas" width="500" height="420"></canvas>
-                            <!-- Shaking vibration border effect container -->
-                            <div class="shaker-container" id="shaker-effect-box"></div>
-                        </div>
-
-                        <!-- Simulator Controls Buttons -->
-                        <div class="simulator-actions">
-                            <button class="btn-action btn-start" id="btn-play">
-                                <svg viewBox="0 0 24 24" fill="currentColor" class="action-icon"><path d="M8 5v14l11-7z"/></svg>
-                                <span>開始震動</span>
-                            </button>
-                            <button class="btn-action btn-pause" id="btn-pause" disabled>
-                                <svg viewBox="0 0 24 24" fill="currentColor" class="action-icon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                                <span>暫停</span>
-                            </button>
-                            <button class="btn-action btn-reset" id="btn-reset">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="action-icon"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                <span>重置實驗</span>
-                            </button>
-                        </div>
-
-                        <!-- Telemetry Chart Plotting Height over Time -->
-                        <div class="chart-container">
-                            <h4 class="chart-title">大顆粒垂直位置監控圖 (Height vs. Time)</h4>
-                            <div class="chart-box">
-                                <svg class="svg-chart" id="telemetry-chart" viewBox="0 0 400 120">
-                                    <!-- Grid lines -->
-                                    <line x1="40" y1="10" x2="390" y2="10" stroke="#1f2937" stroke-dasharray="3,3" />
-                                    <line x1="40" y1="60" x2="390" y2="60" stroke="#1f2937" stroke-dasharray="3,3" />
-                                    <line x1="40" y1="110" x2="390" y2="110" stroke="#1f2937" />
-                                    
-                                    <!-- Axis labels -->
-                                    <text x="5" y="15" fill="#6b7280" font-size="9">頂部(100%)</text>
-                                    <text x="5" y="65" fill="#6b7280" font-size="9">中部(50%)</text>
-                                    <text x="5" y="115" fill="#6b7280" font-size="9">底部(0%)</text>
-                                    
-                                    <!-- Chart line path -->
-                                    <path id="chart-path" d="" fill="none" stroke="#00f2fe" stroke-width="2" />
-                                    <!-- Realtime indicator dot -->
-                                    <circle id="chart-dot" cx="40" cy="110" r="4" fill="#00f5a0" style="display:none;" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Curriculum Design Section -->
-        <section id="curriculum" class="section-padding">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="badge">探究課程模組</span>
-                    <h2 class="section-title">巴西堅果效應「探究與實作」引導式學習單</h2>
-                    <p class="section-desc">本單元依據 108 課綱精神設計，包含四個核心階段。學生可在右側欄位中輸入自己的假設與觀察，並一鍵匯出專屬的探究報告！</p>
-                </div>
-
-                <div class="curriculum-layout">
-                    <!-- Instruction Flow (Left) -->
-                    <div class="curriculum-guide">
-                        <div class="step-card active" data-step="1">
-                            <div class="step-num">01</div>
-                            <div class="step-body">
-                                <h3 class="step-title">發現問題（發現與假說）</h3>
-                                <p class="step-desc">
-                                    日常生活中的「綜合金果」在運送過程中經常受到卡車晃動，為什麼巴西堅果最大最重卻跑到最上方？
-                                    如果我們將大堅果換成超高密度的「鐵球」或者超低密度的「保麗龍球」，在相同的震動下，大顆粒仍會浮到最上面嗎？
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="step-card" data-step="2">
-                            <div class="step-num">02</div>
-                            <div class="step-body">
-                                <h3 class="step-title">規劃與研究（變因與實驗）</h3>
-                                <p class="step-desc">
-                                    我們需要控制哪些條件？改變哪些參數？
-                                    利用上方的<b>虛擬實驗室</b>，嘗試設定大顆粒密度比為 0.5、1.0、3.5，分別觀察大顆粒移動的趨勢，記錄它花費了多少時間到達表面（或沉入底部）。
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="step-card" data-step="3">
-                            <div class="step-num">03</div>
-                            <div class="step-body">
-                                <h3 class="step-title">論證與建模（規律與相圖）</h3>
-                                <p class="step-desc">
-                                    當大顆粒密度低於周圍介質時，它會因什麼機制浮起？當密度比很高且震幅大時，為什麼會轉變為<b>反巴西堅果效應 (RBNE)</b>？
-                                    你能否用「空隙填充」或「顆粒對流」來解釋你觀察到的移動軌跡？
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="step-card" data-step="4">
-                            <div class="step-num">04</div>
-                            <div class="step-body">
-                                <h3 class="step-title">表達與分享（反思與應用）</h3>
-                                <p class="step-desc">
-                                    此現象在藥物粉末混合、穀物篩選、甚至是地震時「土壤液化」導致地下管線浮起（浮力引起的逆向分選）有什麼重要關聯？
-                                    我們該如何設計防止大顆粒與小顆粒分離的包裝或攪拌機？
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Worksheet Form (Right) -->
-                    <div class="worksheet-panel glass-panel">
-                        <h3 class="worksheet-title">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="worksheet-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            <span>個人探究與實作紀錄單</span>
-                        </h3>
-                        
-                        <form id="worksheet-form" onsubmit="return false;">
-                            <div class="input-grid">
-                                <div class="form-group">
-                                    <label class="form-label" for="ws-school">學校名稱</label>
-                                    <input type="text" id="ws-school" placeholder="例如：師大附中" class="form-input">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label" for="ws-name">姓名/組員</label>
-                                    <input type="text" id="ws-name" placeholder="例如：張物理、李探究" class="form-input">
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="form-label" for="ws-hypothesis">一、 發現問題與初步假說</label>
-                                <textarea id="ws-hypothesis" rows="3" placeholder="在我們搖晃不同密度的物體時，我預測密度較大（重）的物體會... 因為..." class="form-textarea"></textarea>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="form-label">二、 虛擬實驗觀測數據記錄</label>
-                                <div class="table-wrapper">
-                                    <table class="data-table">
-                                        <thead>
-                                            <tr>
-                                                <th>組別</th>
-                                                <th>大顆粒密度</th>
-                                                <th>震動頻率/振幅</th>
-                                                <th>終點狀態 (BNE/RBNE)</th>
-                                                <th>上升/下沉時間</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>實驗 A</td>
-                                                <td><input type="text" id="td-dens-1" value="0.8x (輕)" class="table-input"></td>
-                                                <td><input type="text" id="td-vib-1" value="8Hz / 12px" class="table-input"></td>
-                                                <td><input type="text" id="td-state-1" placeholder="上升至頂部" class="table-input"></td>
-                                                <td><input type="text" id="td-time-1" placeholder="約 8 秒" class="table-input"></td>
-                                            </tr>
-                                            <tr>
-                                                <td>實驗 B</td>
-                                                <td><input type="text" id="td-dens-2" value="3.5x (重)" class="table-input"></td>
-                                                <td><input type="text" id="td-vib-2" value="8Hz / 12px" class="table-input"></td>
-                                                <td><input type="text" id="td-state-2" placeholder="下沉到底部" class="table-input"></td>
-                                                <td><input type="text" id="td-time-2" placeholder="約 12 秒" class="table-input"></td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <button type="button" class="btn-secondary-sm mt-2" id="btn-fill-telemetry">帶入當前模擬數據</button>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="form-label" for="ws-argument">三、 論證與理論建模</label>
-                                <textarea id="ws-argument" rows="3" placeholder="根據實驗數據，當大顆粒密度比為___時，會發生反巴西堅果效應。我認為這是因為大顆粒所受的..." class="form-textarea"></textarea>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="form-label" for="ws-application">四、 生活應用與改善方案思考</label>
-                                <textarea id="ws-application" rows="3" placeholder="如果要防止藥廠在運送膠囊粉末時發生顆粒分離（導致藥效不均），我們可以..." class="form-textarea"></textarea>
-                            </div>
-
-                            <div class="worksheet-actions">
-                                <button type="button" class="btn-primary" id="btn-export-txt">匯出 TXT 探究報告</button>
-                                <button type="button" class="btn-secondary" id="btn-copy-report">複製報告內容</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Scientific Papers & Science Fair Section -->
-        <section id="literature" class="section-padding bg-dark-card">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="badge">學術殿堂與科展點子</span>
-                    <h2 class="section-title">經典學術論文與科展探究靈感</h2>
-                    <p class="section-desc">從 1980 年代至今，科學家如何一步步揭開巴西堅果效應的神秘面紗？在此為您導讀經典文獻與科展切入點。</p>
-                </div>
-
-                <!-- Academic Papers Carousels or Tabs -->
-                <div class="paper-grid" id="academic-papers-container">
-                    <!-- Will be dynamically populated by app.js from references.js -->
-                    <div class="loading-placeholder">學術資料載入中...</div>
-                </div>
-
-                <div class="science-fair-tips glass-panel mt-5">
-                    <h3 class="card-title-lg text-gradient mb-3">💡 科展專題研究切入指南</h3>
-                    <div class="grid-3">
-                        <div class="tip-card">
-                            <h4 class="tip-title">1. 形狀變因：非球形顆粒</h4>
-                            <p class="tip-desc">經典研究多採用圓球，但真實的巴西堅果是不規則橢圓。利用 3D 列印或雷切製作長條形、星形大顆粒，觀察它們在上升時的「翻轉與取向角度」如何影響上升速率。</p>
-                        </div>
-                        <div class="tip-card">
-                            <h4 class="tip-title">2. 邊界幾何：漏斗型與方形</h4>
-                            <p class="tip-desc">對流環極度依賴容器壁。設計倒錐形容器與順錐形容器，觀察對流環是否會反轉，進而研究幾何形狀對 BNE 向 RBNE 轉變的臨界振動加速度影響。</p>
-                        </div>
-                        <div class="tip-card">
-                            <h4 class="tip-title">3. 間隙流體：水與空氣</h4>
-                            <p class="tip-desc">顆粒間隙充滿了空氣。如果將容器抽真空，或是注入高黏度液體（如甘油），間隙流體的阻力如何改變空隙填充的效率？這是難度極高且非常加分的科展主題！</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Quiz Section -->
-        <section id="quiz" class="section-padding">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="badge">觀測力考驗</span>
-                    <h2 class="section-title">巴西堅果物理知識大挑戰</h2>
-                    <p class="section-desc">完成以下 3 題核心概念挑戰，檢驗您是否掌握了顆粒物質的奇妙力學規律，並領取虛擬證書！</p>
-                </div>
-
-                <div class="quiz-container glass-panel">
-                    <div class="quiz-progress-bar">
-                        <div class="progress-fill" id="quiz-progress" style="width: 33.3%;"></div>
-                    </div>
-
-                    <div id="quiz-question-box">
-                        <!-- Will be dynamically rendered by app.js -->
-                        <div class="quiz-question-card">
-                            <span class="quiz-q-num">問題 1 / 3</span>
-                            <h3 class="quiz-question">正在加載問題...</h3>
-                            <div class="quiz-options-list">
-                                <!-- Option buttons -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="quiz-feedback" id="quiz-feedback-box" style="display: none;">
-                        <div class="feedback-icon-box">
-                            <svg class="feedback-icon" id="fb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"></svg>
-                        </div>
-                        <h4 class="feedback-title" id="fb-title">答對了！</h4>
-                        <p class="feedback-desc" id="fb-desc">詳細的解析會在這裡顯示。</p>
-                        <button class="btn-primary-sm mt-3" id="btn-next-question">下一題</button>
-                    </div>
-
-                    <!-- Certificate Result Display -->
-                    <div class="quiz-result-card" id="quiz-result-box" style="display: none;">
-                        <div class="cert-glow"></div>
-                        <div class="cert-border">
-                            <div class="cert-content">
-                                <span class="cert-badge">PHYSICS EXCELLENCE</span>
-                                <h3 class="cert-main-title">探究卓越證書</h3>
-                                <p class="cert-subtitle">茲證明學習者參與「巴西堅果效應虛擬探究課程」</p>
-                                <div class="cert-name-display" id="cert-user-name">張物理</div>
-                                <p class="cert-statement">已成功通過所有顆粒流體力學知識挑戰，特頒此證以資鼓勵。</p>
-                                <div class="cert-meta">
-                                    <span class="cert-date">發證日期：2026年5月22日</span>
-                                    <span class="cert-sign">堅果力學實驗室 簽章</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-4 text-center">
-                            <button class="btn-primary" id="btn-restart-quiz">重新挑戰</button>
-                        </div>
-                    </div>
+        <!-- CTA challenge section -->
+        <section class="section-padding">
+            <div class="container text-center">
+                <div class="glass-panel" style="max-width: 760px; margin: 0 auto; padding: 50px 30px;">
+                    <div class="cert-glow"></div>
+                    <span class="badge">PHYSICS CHALLENGE</span>
+                    <h2 class="section-title" style="font-size: 1.75rem;">準備好挑戰您的顆粒流觀念了嗎？</h2>
+                    <p class="text-secondary mt-2 mb-4" style="font-size: 0.95rem;">
+                        我們設計了 3 題經典物理觀念挑戰題。通過測驗，不僅可以釐清對空隙填充與對流環的理解，還能當場領取帶有您個人姓名的「探究卓越證書」！
+                    </p>
+                    <a href="lab.html#quiz" class="btn-primary">開始觀念大挑戰</a>
                 </div>
             </div>
         </section>
@@ -551,10 +361,5 @@
             <p class="footer-copy">© 2026 堅果力學虛擬探究小組. 專為 108 課綱物理探究與實作課程設計. Powered by Antigravity AI.</p>
         </div>
     </footer>
-
-    <!-- Scripts -->
-    <script src="references.js"></script>
-    <script src="simulator.js"></script>
-    <script src="app.js"></script>
 </body>
 </html>
